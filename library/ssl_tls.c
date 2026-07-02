@@ -598,9 +598,9 @@ uint32_t mbedtls_ssl_get_extension_id(unsigned int extension_type)
         case MBEDTLS_TLS_EXT_SESSION_TICKET:
             return MBEDTLS_SSL_EXT_ID_SESSION_TICKET;
 
+        default:
+            return MBEDTLS_SSL_EXT_ID_UNRECOGNIZED;
     }
-
-    return MBEDTLS_SSL_EXT_ID_UNRECOGNIZED;
 }
 
 uint32_t mbedtls_ssl_get_extension_mask(unsigned int extension_type)
@@ -704,8 +704,9 @@ const char *mbedtls_ssl_get_hs_msg_name(int hs_msg_type)
             return "ClientKeyExchange";
         case MBEDTLS_SSL_HS_FINISHED:
             return "Finished";
+        default:
+            return "Unknown";
     }
-    return "Unknown";
 }
 
 void mbedtls_ssl_print_extension(const mbedtls_ssl_context *ssl,
@@ -8635,6 +8636,10 @@ int mbedtls_ssl_check_cert_usage(const mbedtls_x509_crt *cert,
             case MBEDTLS_KEY_EXCHANGE_ECDHE_PSK:
             case MBEDTLS_KEY_EXCHANGE_ECJPAKE:
                 usage = 0;
+                break;
+
+            default:
+                break;
         }
     } else
 #endif

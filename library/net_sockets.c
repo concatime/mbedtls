@@ -293,9 +293,10 @@ static int net_would_block(const mbedtls_net_context *ctx)
 #if defined EWOULDBLOCK && EWOULDBLOCK != EAGAIN
         case EWOULDBLOCK:
 #endif
-    return 1;
+            return 1;
+        default:
+            return 0;
     }
-    return 0;
 }
 #endif /* ( _WIN32 || _WIN32_WCE ) && !EFIX64 && !EFI32 */
 

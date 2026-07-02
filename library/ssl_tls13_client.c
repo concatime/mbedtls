@@ -1528,6 +1528,8 @@ static int ssl_tls13_preprocess_server_hello(mbedtls_ssl_context *ssl,
             handshake->hello_retry_request_flag = 1;
 
             break;
+        default:
+            break;
     }
 
 cleanup:
