@@ -1247,30 +1247,14 @@ static void mbedtls_test_ssl_cipher_info_from_type(mbedtls_cipher_type_t cipher_
 {
     switch (cipher_type) {
         case MBEDTLS_CIPHER_AES_128_CBC:
-            *cipher_mode = MBEDTLS_MODE_CBC;
-            *key_bits = 128;
-            *iv_len = 16;
-            break;
-        case MBEDTLS_CIPHER_AES_256_CBC:
-            *cipher_mode = MBEDTLS_MODE_CBC;
-            *key_bits = 256;
-            *iv_len = 16;
-            break;
         case MBEDTLS_CIPHER_ARIA_128_CBC:
-            *cipher_mode = MBEDTLS_MODE_CBC;
-            *key_bits = 128;
-            *iv_len = 16;
-            break;
-        case MBEDTLS_CIPHER_ARIA_256_CBC:
-            *cipher_mode = MBEDTLS_MODE_CBC;
-            *key_bits = 256;
-            *iv_len = 16;
-            break;
         case MBEDTLS_CIPHER_CAMELLIA_128_CBC:
             *cipher_mode = MBEDTLS_MODE_CBC;
             *key_bits = 128;
             *iv_len = 16;
             break;
+        case MBEDTLS_CIPHER_AES_256_CBC:
+        case MBEDTLS_CIPHER_ARIA_256_CBC:
         case MBEDTLS_CIPHER_CAMELLIA_256_CBC:
             *cipher_mode = MBEDTLS_MODE_CBC;
             *key_bits = 256;
@@ -1278,30 +1262,18 @@ static void mbedtls_test_ssl_cipher_info_from_type(mbedtls_cipher_type_t cipher_
             break;
 
         case MBEDTLS_CIPHER_AES_128_CCM:
-            *cipher_mode = MBEDTLS_MODE_CCM;
-            *key_bits = 128;
-            *iv_len = 12;
-            break;
-        case MBEDTLS_CIPHER_AES_192_CCM:
-            *cipher_mode = MBEDTLS_MODE_CCM;
-            *key_bits = 192;
-            *iv_len = 12;
-            break;
-        case MBEDTLS_CIPHER_AES_256_CCM:
-            *cipher_mode = MBEDTLS_MODE_CCM;
-            *key_bits = 256;
-            *iv_len = 12;
-            break;
         case MBEDTLS_CIPHER_CAMELLIA_128_CCM:
             *cipher_mode = MBEDTLS_MODE_CCM;
             *key_bits = 128;
             *iv_len = 12;
             break;
+        case MBEDTLS_CIPHER_AES_192_CCM:
         case MBEDTLS_CIPHER_CAMELLIA_192_CCM:
             *cipher_mode = MBEDTLS_MODE_CCM;
             *key_bits = 192;
             *iv_len = 12;
             break;
+        case MBEDTLS_CIPHER_AES_256_CCM:
         case MBEDTLS_CIPHER_CAMELLIA_256_CCM:
             *cipher_mode = MBEDTLS_MODE_CCM;
             *key_bits = 256;
@@ -1309,30 +1281,18 @@ static void mbedtls_test_ssl_cipher_info_from_type(mbedtls_cipher_type_t cipher_
             break;
 
         case MBEDTLS_CIPHER_AES_128_GCM:
-            *cipher_mode = MBEDTLS_MODE_GCM;
-            *key_bits = 128;
-            *iv_len = 12;
-            break;
-        case MBEDTLS_CIPHER_AES_192_GCM:
-            *cipher_mode = MBEDTLS_MODE_GCM;
-            *key_bits = 192;
-            *iv_len = 12;
-            break;
-        case MBEDTLS_CIPHER_AES_256_GCM:
-            *cipher_mode = MBEDTLS_MODE_GCM;
-            *key_bits = 256;
-            *iv_len = 12;
-            break;
         case MBEDTLS_CIPHER_CAMELLIA_128_GCM:
             *cipher_mode = MBEDTLS_MODE_GCM;
             *key_bits = 128;
             *iv_len = 12;
             break;
+        case MBEDTLS_CIPHER_AES_192_GCM:
         case MBEDTLS_CIPHER_CAMELLIA_192_GCM:
             *cipher_mode = MBEDTLS_MODE_GCM;
             *key_bits = 192;
             *iv_len = 12;
             break;
+        case MBEDTLS_CIPHER_AES_256_GCM:
         case MBEDTLS_CIPHER_CAMELLIA_256_GCM:
             *cipher_mode = MBEDTLS_MODE_GCM;
             *key_bits = 256;
