@@ -837,7 +837,7 @@ int mbedtls_ssl_tls13_check_sig_alg_cert_key_match(uint16_t sig_alg,
     mbedtls_pk_type_t pk_type = (mbedtls_pk_type_t) mbedtls_ssl_sig_from_pk(key);
     size_t key_size = mbedtls_pk_get_bitlen(key);
 
-    switch (pk_type) {
+    switch ((int)pk_type) {
         case MBEDTLS_SSL_SIG_ECDSA:
             switch (key_size) {
                 case 256:

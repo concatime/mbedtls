@@ -2175,7 +2175,7 @@ psa_status_t mbedtls_ssl_cipher_to_psa(mbedtls_cipher_type_t mbedtls_cipher_type
 #if !defined(PSA_WANT_ALG_CCM)
     (void) taglen;
 #endif
-    switch (mbedtls_cipher_type) {
+    switch ((int)mbedtls_cipher_type) {
 #if defined(PSA_WANT_KEY_TYPE_AES) && defined(PSA_WANT_ALG_CBC_NO_PADDING)
         case MBEDTLS_CIPHER_AES_128_CBC:
             *alg = PSA_ALG_CBC_NO_PADDING;
