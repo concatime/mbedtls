@@ -15,6 +15,7 @@ static inline psa_algorithm_t mbedtls_psa_alg_from_pk_sigalg(mbedtls_pk_sigalg_t
             return PSA_ALG_RSA_PSS(hash_alg);
         case MBEDTLS_PK_SIGALG_ECDSA:
             return MBEDTLS_PK_ALG_ECDSA(hash_alg);
+        case MBEDTLS_PK_SIGALG_NONE:
         default:
             return PSA_ALG_NONE;
     }

@@ -483,6 +483,9 @@ int  mbedtls_ssl_tls_prf(const mbedtls_tls_prf_types prf,
             break;
 #endif /* PSA_WANT_ALG_SHA_256*/
 #endif /* MBEDTLS_SSL_PROTO_TLS1_2 */
+        case MBEDTLS_SSL_HKDF_EXPAND_SHA384:
+        case MBEDTLS_SSL_HKDF_EXPAND_SHA256:
+        case MBEDTLS_SSL_TLS_PRF_NONE:
         default:
             return MBEDTLS_ERR_SSL_FEATURE_UNAVAILABLE;
     }
@@ -2356,6 +2359,7 @@ psa_status_t mbedtls_ssl_cipher_to_psa(mbedtls_cipher_type_t mbedtls_cipher_type
             *key_type = 0;
             *key_size = 0;
             break;
+        case MBEDTLS_CIPHER_NONE:
         default:
             return PSA_ERROR_NOT_SUPPORTED;
     }
@@ -2793,6 +2797,8 @@ const char *mbedtls_ssl_get_version(const mbedtls_ssl_context *ssl)
         switch (ssl->tls_version) {
             case MBEDTLS_SSL_VERSION_TLS1_2:
                 return "DTLSv1.2";
+            case MBEDTLS_SSL_VERSION_TLS1_3:
+            case MBEDTLS_SSL_VERSION_UNKNOWN:
             default:
                 return "unknown (DTLS)";
         }
@@ -2804,6 +2810,7 @@ const char *mbedtls_ssl_get_version(const mbedtls_ssl_context *ssl)
             return "TLSv1.2";
         case MBEDTLS_SSL_VERSION_TLS1_3:
             return "TLSv1.3";
+        case MBEDTLS_SSL_VERSION_UNKNOWN:
         default:
             return "unknown";
     }
@@ -4022,6 +4029,7 @@ static int ssl_session_save(const mbedtls_ssl_session *session,
             break;
 #endif /* MBEDTLS_SSL_PROTO_TLS1_3 */
 
+        case MBEDTLS_SSL_VERSION_UNKNOWN:
         default:
             return MBEDTLS_ERR_SSL_FEATURE_UNAVAILABLE;
     }
@@ -4106,6 +4114,7 @@ static int ssl_session_load(mbedtls_ssl_session *session,
             return ssl_tls13_session_load(session, p, remaining_len);
 #endif /* MBEDTLS_SSL_PROTO_TLS1_3 */
 
+        case MBEDTLS_SSL_VERSION_UNKNOWN:
         default:
             return MBEDTLS_ERR_SSL_BAD_INPUT_DATA;
     }
@@ -5647,9 +5656,11 @@ unsigned char mbedtls_ssl_sig_from_pk_alg(mbedtls_pk_sigalg_t type)
 {
     switch (type) {
         case MBEDTLS_PK_SIGALG_RSA_PKCS1V15:
+        case MBEDTLS_PK_SIGALG_RSA_PSS:
             return MBEDTLS_SSL_SIG_RSA;
         case MBEDTLS_PK_SIGALG_ECDSA:
             return MBEDTLS_SSL_SIG_ECDSA;
+        case MBEDTLS_PK_SIGALG_NONE:
         default:
             return MBEDTLS_SSL_SIG_ANON;
     }
@@ -5900,6 +5911,16 @@ int mbedtls_ssl_get_handshake_transcript(mbedtls_ssl_context *ssl,
             break;
 #endif
 
+        case MBEDTLS_MD_MD5:
+        case MBEDTLS_MD_RIPEMD160:
+        case MBEDTLS_MD_SHA1:
+        case MBEDTLS_MD_SHA224:
+        case MBEDTLS_MD_SHA512:
+        case MBEDTLS_MD_SHA3_224:
+        case MBEDTLS_MD_SHA3_256:
+        case MBEDTLS_MD_SHA3_384:
+        case MBEDTLS_MD_SHA3_512:
+        case MBEDTLS_MD_NONE:
         default:
             goto exit;
     }
@@ -9008,6 +9029,7 @@ int mbedtls_ssl_export_keying_material(mbedtls_ssl_context *ssl,
                                                             use_context ? context : NULL,
                                                             use_context ? context_len : 0);
 #endif
+        case MBEDTLS_SSL_VERSION_UNKNOWN:
         default:
             return MBEDTLS_ERR_SSL_BAD_PROTOCOL_VERSION;
     }

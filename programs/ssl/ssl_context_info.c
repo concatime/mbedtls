@@ -612,6 +612,9 @@ static void print_deserialized_ssl_session(const uint8_t *ssl, uint32_t len,
                 case MBEDTLS_MD_MD5:
                     printf("MD5\n");
                     break;
+                case MBEDTLS_MD_RIPEMD160:
+                    printf("RIPEMD160\n");
+                    break;
                 case MBEDTLS_MD_SHA1:
                     printf("SHA1\n");
                     break;
@@ -627,8 +630,17 @@ static void print_deserialized_ssl_session(const uint8_t *ssl, uint32_t len,
                 case MBEDTLS_MD_SHA512:
                     printf("SHA512\n");
                     break;
-                case MBEDTLS_MD_RIPEMD160:
-                    printf("RIPEMD160\n");
+                case MBEDTLS_MD_SHA3_224:
+                    printf("SHA3-224\n");
+                    break;
+                case MBEDTLS_MD_SHA3_256:
+                    printf("SHA3-256\n");
+                    break;
+                case MBEDTLS_MD_SHA3_384:
+                    printf("SHA3-384\n");
+                    break;
+                case MBEDTLS_MD_SHA3_512:
+                    printf("SHA3-512\n");
                     break;
                 default:
                     printf("undefined or erroneous\n");
